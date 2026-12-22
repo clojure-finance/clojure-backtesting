@@ -4,7 +4,7 @@
   :license {:name "MIT"
             :url "https://opensource.org/licenses/MIT"}
   :dependencies [[org.clojure/clojure "1.11.1"]
-                 [com.github.clojure-finance/clojask "2.1.6"]]
+                 [com.github.clojure-finance/clojask "2.1.7"]]
   :repl-options {:init-ns clojask-script.core
                  :timeout 18000}
   :main clojask-script.core/-main)
