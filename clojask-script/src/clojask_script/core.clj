@@ -2,7 +2,7 @@
   (:require [clojask.dataframe :as ck]
             [clojask-io.input :as input]
             [clojask.api.gb-aggregate :as gb-agg]
-            [clojask.onyx-comps :refer [start-onyx-groupby]]
+            [clojask.engine :refer [start-groupby]]
             [clojure.edn :as edn]
             [clojure.java.io :as io]
             [clojure.string :as str])
@@ -60,7 +60,7 @@
           tmp (spit (str output-dir "header") (str headers))
           groupby-keys (.getGroupbyKeys ^RowIntf (:row-info df))
           groupby-index (vec (take (count headers) (iterate inc 0)))
-          res (start-onyx-groupby 8 300 df (str output-dir "grouped/") groupby-keys groupby-index false)]
+          res (start-groupby 8 300 df (str output-dir "grouped/") groupby-keys groupby-index false)]
       (if (= res "success")
         (do
           (println "Dataset generated successfully."))))))
@@ -79,7 +79,7 @@
           tmp (spit (str output-dir "header") (str headers))
           groupby-keys (.getGroupbyKeys ^RowIntf (:row-info df))
           groupby-index (vec (take (count headers) (iterate inc 0)))
-          res (start-onyx-groupby 8 300 df (str output-dir "grouped/") groupby-keys groupby-index false)]
+          res (start-groupby 8 300 df (str output-dir "grouped/") groupby-keys groupby-index false)]
       (if (= res "success")
         (do
           (println "Dataset generated successfully."))))))
