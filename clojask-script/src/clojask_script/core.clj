@@ -45,11 +45,11 @@
     (ck/set-type df return-identifier "double")
     (ck/rename-col df return-identifier "RET")
     (when daily-min-price
-      (ck/rename-col df daily-min-price "BIDLO")
-      (ck/set-type df daily-min-price "double"))
+      (ck/set-type df daily-min-price "double")
+      (ck/rename-col df daily-min-price "BIDLO"))
     (when daily-max-price
-      (ck/rename-col df daily-max-price "ASKHI")
-      (ck/set-type df daily-max-price "double"))
+      (ck/set-type df daily-max-price "double")
+      (ck/rename-col df daily-max-price "ASKHI"))
     (ck/rename-col df security-identifier "PERMNO")
     (ck/rename-col df date-identifier "date")
     (io/make-parents (str output-dir "grouped/" "header"))
